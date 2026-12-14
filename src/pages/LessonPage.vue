@@ -23,17 +23,6 @@
         ← Каталог моделей
       </a>
       <h1 class="lesson-title">{{ model.name }}</h1>
-      <label class="part-material">
-        Материал детали
-        <select
-          :disabled="!selectedPart"
-          :value="selectedPart && polishedPartIds.has(selectedPart.id) ? 'polished' : 'original'"
-          @change="changePartMaterial"
-        >
-          <option value="original">{{ selectedPart ? 'Исходный материал' : 'Выберите деталь' }}</option>
-          <option value="polished">Полированный металл</option>
-        </select>
-      </label>
     </header>
 
     <div class="configurator">
@@ -112,6 +101,17 @@
       />
 
       <div class="viewer-wrapper">
+        <label v-if="selectedPart" class="part-material">
+          Материал детали
+          <select
+            :value="polishedPartIds.has(selectedPart.id) ? 'polished' : 'original'"
+            @change="changePartMaterial"
+          >
+            <option value="original">Исходный материал</option>
+            <option value="polished">Полированный металл</option>
+          </select>
+        </label>
+
         <div
           class="focus-controls-wrapper"
           :class="{
@@ -409,17 +409,26 @@ watch(
 }
 
 .part-material {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  margin-left: auto;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 12;
+  display: grid;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 220px;
+  max-width: calc(100% - 64px);
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   font-size: 14px;
   color: #00364a;
 }
 
 .part-material select {
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
   padding: 5px 8px;
   border: 1px solid #aebac3;
   border-radius: 6px;
@@ -427,11 +436,6 @@ watch(
   background: #fff;
   color: inherit;
 }
-
-.part-material select:disabled {
-  color: #586974;
-}
-
 
 .configurator {
   display: flex;
